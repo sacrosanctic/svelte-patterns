@@ -6,9 +6,9 @@ title: How To Create A Dialog Component
 
 It's simple and easy to grok. But both the button and the body are linked together.
 
-:::svelte-repl
-<<< ./factory-App.svelte [App.svelte]
-<<< ./factory-Dialog.svelte [Dialog.svelte]
+:::tabs(kind=svelte)
+::svelte src=./factory-App.svelte [App.svelte]
+::svelte src=./factory-Dialog.svelte [Dialog.svelte]
 :::
 
 <!-- ## Scoped pattern
@@ -17,10 +17,10 @@ https://svelte.dev/playground/hello-world?version=5.28.2#H4sIAAAAAAAACqVTwW6cMBD
 
 ## Decoupled
 
-:::svelte-repl
-<<< ./singleton-App.svelte [App.svelte]
-<<< ./singleton-Main.svelte [Main.svelte]
-<<< ./singleton-Dialog.svelte [Dialog.svelte]
+:::tabs(kind=svelte)
+::svelte src=./singleton-App.svelte [App.svelte]
+::svelte src=./singleton-Main.svelte [Main.svelte]
+::svelte src=./singleton-Dialog.svelte [Dialog.svelte]
 :::
 
 <!-- ## Something

@@ -4,7 +4,7 @@ title: How To Make A Reproduction
 
 ## Via svelte.dev/playground
 
-:::info
+:::note
 Ideal for simple, focused issues.
 :::
 
@@ -15,7 +15,7 @@ Ideal for simple, focused issues.
 
 ## Via sveltelab.dev
 
-:::info
+:::note
 Best for reproductions that require SvelteKit.
 :::
 
@@ -26,7 +26,7 @@ Best for reproductions that require SvelteKit.
 
 ## Via Github
 
-::: info
+:::note
 For cases where a real environment is needed.
 :::
 
@@ -40,7 +40,7 @@ For cases where a real environment is needed.
 
 ## Via Instructions
 
-::: info
+:::note
 Useful when the issue lies in the process itself.
 :::
 

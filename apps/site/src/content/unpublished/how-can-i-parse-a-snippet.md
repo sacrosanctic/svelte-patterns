@@ -1,6 +1,6 @@
 # How Can I Parse A Snippet
 
-::: info Written for
+:::note[Written for]
 Svelte `5.17.3`
 :::
 

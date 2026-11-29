@@ -10,7 +10,7 @@ https://cdn.jsdelivr.net/npm/temporal-polyfill@0.3.1/global.min.js
 
 ## Svelte
 
-:::svelte-repl
-<<< ./App.svelte
-<<< ./Polyfill.svelte
+:::tabs(kind=svelte)
+::svelte src=./App.svelte
+::svelte src=./Polyfill.svelte
 :::

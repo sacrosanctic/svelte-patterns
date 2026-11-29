@@ -4,21 +4,32 @@
 	"workspaces": {
 		".": {
 			"entry": ["scripts/**"],
+			// loaded implicitly by prettier's plugin auto-discovery
+			"ignoreDependencies": ["prettier-plugin-svelte", "prettier-plugin-tailwindcss"],
 		},
 
 		"apps/site": {
 			"entry": [
-				// part of dynamic code generation and cannot be statically analyzed
-				"src/lib/tabs.svelte",
+				// referenced from vite.config.ts as a string (mdsvex components
+				// option) and cannot be statically analyzed
+				"src/lib/markdown/components.ts",
+				// no svelte.config.js to point the svelte plugin at, so the
+				// routes are named as entries directly
+				"src/routes/**/+page.{svelte,ts}",
+				"src/routes/**/+layout.{svelte,ts}",
+				"src/routes/**/+server.ts",
 			],
 			// part of dynamic code generation and cannot be statically analyzed
-			// and theres no entrypoint so have to be ignored
-			"ignoreDependencies": ["@repo/ui"],
+			"ignoreDependencies": ["@iconify-json/mdi"],
 			"ignore": ["src/content/**"],
-			"paths": { "~icons/*": ["node_modules/unplugin-icons/types/svelte5.d.ts"] },
+			"paths": {
+				"~icons/*": ["node_modules/unplugin-icons/types/svelte5.d.ts"],
+				// kit's virtual modules are declared in its types
+				"$app/*": ["node_modules/@sveltejs/kit/types/index.d.ts"],
+			},
 		},
 	},
 	"svelte": {
-		"entry": ["svelte.config.js", "vite.config.{js,mjs,ts,cjs,mts,cts}"],
+		"entry": ["vite.config.{js,mjs,ts,cjs,mts,cts}"],
 	},
 }

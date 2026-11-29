@@ -9,9 +9,9 @@ We're going to demonstrate reactivity by implementing a tri-state checkbox. In y
 
 For comparison purposes. Let's start off with vanilla Javascript.
 
-:::svelte-repl
+:::tabs(kind=svelte)
 
-<<<./vanilla.svelte [App.svelte]
+::svelte src=./vanilla.svelte [App.svelte]
 
 :::
 
@@ -19,9 +19,9 @@ The only svelte syntax this code uses is the [`onclick`](https://svelte.dev/docs
 
 # inlined to component
 
-:::svelte-repl
+:::tabs(kind=svelte)
 
-<<<./inlined.svelte [App.svelte]
+::svelte src=./inlined.svelte [App.svelte]
 
 :::
 
@@ -29,9 +29,9 @@ Here we take our first step into svelte's reactivity. `onclick` is now only resp
 
 For inlined reactivty, Svelte's does you a favor and remove the need to use a closure. This is the most common way to write reactivity.
 
-:::svelte-repl
+:::tabs(kind=svelte)
 
-<<<./inlined2.svelte [App.svelte]
+::svelte src=./inlined2.svelte [App.svelte]
 
 :::
 
@@ -39,9 +39,9 @@ For inlined reactivty, Svelte's does you a favor and remove the need to use a cl
 
 The reactive logic is seperated from the UI can can be reused.
 
-:::svelte-repl
+:::tabs(kind=svelte)
 
-<<<./detached.svelte [App.svelte]
+::svelte src=./detached.svelte [App.svelte]
 
 :::
 

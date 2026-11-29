@@ -49,6 +49,6 @@ So code like this will not work.
 
 ## Use Vanilla CSS
 
-:::svelte-repl
-<<< ./App.svelte
+:::tabs(kind=svelte)
+::svelte src=./App.svelte
 :::

@@ -7,10 +7,10 @@ category: concept
 
 This returns either `data` for SSR or a promise of `data` for CSR.
 
-:::sveltelab-repl
+:::tabs(kind=sveltelab)
 
-<<< ./ssr-routes-+page.s.js [src/routes/+page.s.js]
-<<< ./ssr-routes-+page.svelte [src/routes/+page.svelte]
+::svelte src=./ssr-routes-+page.s.js [src/routes/+page.s.js]
+::svelte src=./ssr-routes-+page.svelte [src/routes/+page.svelte]
 
 :::
 
@@ -18,9 +18,9 @@ This returns either `data` for SSR or a promise of `data` for CSR.
 
 Used to display a loading indicator only when the data is slow.
 
-:::sveltelab-repl
-<<< ./loader-routes-about-+page.s.js [src/routes/about/+page.server.js]
-<<< ./loader-routes-about-+page.svelte [src/routes/about/+page.svelte]
+:::tabs(kind=sveltelab)
+::svelte src=./loader-routes-about-+page.s.js [src/routes/about/+page.server.js]
+::svelte src=./loader-routes-about-+page.svelte [src/routes/about/+page.svelte]
 :::
 
 <!--

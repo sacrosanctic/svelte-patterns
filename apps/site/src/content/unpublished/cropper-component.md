@@ -7,7 +7,6 @@ tags:
 This demo showcases an image cropping feature with the following aspects:
 
 - **Frontend**:
-
   - **`svelte-easy-crop` package**: A Svelte component for interactive image cropping.
 
 - **Backend**:
@@ -17,13 +16,14 @@ This demo showcases an image cropping feature with the following aspects:
 
 ## Describe the problem
 
-::: code-group
+:::tabs
 
 ```svelte [+page.svelte]
 <script lang="ts">
 	import Cropper from 'svelte-easy-crop'
 
-	let image = 'https://img.huffingtonpost.com/asset/5ab4d4ac2000007d06eb2c56.jpeg?cache=sih0jwle4e&ops=1910_1000'
+	let image =
+		'https://img.huffingtonpost.com/asset/5ab4d4ac2000007d06eb2c56.jpeg?cache=sih0jwle4e&ops=1910_1000'
 	let cropPixels = $state({ x: 0, y: 0, width: 0, height: 0 })
 </script>
 

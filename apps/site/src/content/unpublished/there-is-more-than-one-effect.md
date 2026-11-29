@@ -17,7 +17,6 @@ if, each, key
 
 # $derived(await promise)
 
-
-
 ## Reference
+
 - https://youtu.be/1dATE70wlHc?t=1136

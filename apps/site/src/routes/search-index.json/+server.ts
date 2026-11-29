@@ -1,7 +1,5 @@
-import { searchIndex } from '$lib/search/search-index'
-
-import { json } from '@sveltejs/kit'
+import { searchIndex } from '#lib/search/search-index.ts'
 
 export const prerender = true
 
-export const GET = () => json({ items: searchIndex })
+export const GET = () => Response.json({ items: searchIndex })

@@ -1,15 +1,10 @@
 <script lang="ts">
 	import { resolve } from '$app/paths'
 
-	import { TAG_LINE } from '$lib/config/constants'
+	import { TAG_LINE } from '#lib/config/constants.ts'
 
 	import IconArrowRight from '~icons/mdi/arrow-right'
 </script>
-
-<svelte:head>
-	<title>Svelte Patterns — A Svelte Grimoire</title>
-	<meta name="description" content={TAG_LINE} />
-</svelte:head>
 
 <div class="flex min-h-[calc(100dvh-4rem)] flex-col">
 	<section

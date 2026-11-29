@@ -28,9 +28,9 @@ Create two [layout groups](<https://svelte.dev/docs/kit/advanced-routing#Advance
         └── +page.svelte
 ```
 
-:::sveltelab-repl
-<<< ./routes-(hasHeader)-+layout.svelte [src/routes/(hasHeader)/+layout.svelte]
-<<< ./routes-(hasHeader)-about-+page.svelte [src/routes/(hasHeader)/about/+page.svelte]
-<<< ./routes-+page.svelte [src/routes/+page.svelte]
-<<< ./routes-+layout.svelte [src/routes/+layout.svelte]
+:::tabs(kind=sveltelab)
+::svelte src=./routes-(hasHeader)-+layout.svelte [src/routes/(hasHeader)/+layout.svelte]
+::svelte src=./routes-(hasHeader)-about-+page.svelte [src/routes/(hasHeader)/about/+page.svelte]
+::svelte src=./routes-+page.svelte [src/routes/+page.svelte]
+::svelte src=./routes-+layout.svelte [src/routes/+layout.svelte]
 :::

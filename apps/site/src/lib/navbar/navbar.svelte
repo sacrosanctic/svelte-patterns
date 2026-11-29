@@ -2,10 +2,10 @@
 	import { resolve } from '$app/paths'
 	import { page } from '$app/state'
 
-	import favicon from '$lib/assets/favicon.svg'
-	import { GITHUB_REPO_URL, SVELTE_DOCS_URL } from '$lib/config/constants'
-	import ModeToggle from '$lib/navbar/mode-toggle.svelte'
-	import { sidebar } from '$lib/sidebar.svelte'
+	import favicon from '#lib/assets/favicon.svg'
+	import { GITHUB_REPO_URL, SVELTE_DOCS_URL } from '#lib/config/constants.ts'
+	import ModeToggle from '#lib/navbar/mode-toggle.svelte'
+	import { sidebar } from '#lib/sidebar.svelte'
 
 	import DesktopSearchTrigger from './desktop-search-trigger.svelte'
 	import MobileSearchTrigger from './mobile-search-trigger.svelte'

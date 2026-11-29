@@ -1,7 +1,5 @@
 import path from 'node:path'
 
-import svelteConfig from './svelte.config.js'
-
 import js from '@eslint/js'
 import prettier from 'eslint-config-prettier'
 import json from 'eslint-plugin-jsonc'
@@ -16,7 +14,7 @@ const gitignorePath = path.resolve(import.meta.dirname, '.gitignore')
 export default defineConfig(
 	includeIgnoreFile(gitignorePath),
 	{
-		ignores: ['plugins/vite/debug-svelte-md.ts', 'src/content/**'],
+		ignores: ['src/content/**', 'src/lib/markdown/sveltelab/output.json'],
 	},
 	js.configs.recommended,
 	ts.configs.recommended,
@@ -34,6 +32,13 @@ export default defineConfig(
 			parserOptions: { tsconfigRootDir: import.meta.dirname },
 		},
 		rules: {
+			'no-restricted-syntax': [
+				'error',
+				{
+					message: 'Use Array.from() instead of spreading into an array literal.',
+					selector: 'ArrayExpression > SpreadElement:first-child:last-child',
+				},
+			],
 			// typescript-eslint strongly recommend that you do not use the no-undef lint rule on TypeScript projects.
 			// see: https://typescript-eslint.io/troubleshooting/faqs/eslint/#i-get-errors-from-the-no-undef-rule-about-global-variables-not-being-defined-even-though-there-are-no-typescript-errors
 			'no-undef': 'off',
@@ -48,7 +53,6 @@ export default defineConfig(
 				extraFileExtensions: ['.svelte'],
 				parser: ts.parser,
 				projectService: true,
-				svelteConfig,
 			},
 		},
 	},
@@ -141,7 +145,7 @@ export default defineConfig(
 						'ts-equals-import',
 						'unknown',
 					],
-					internalPattern: ['^\\$lib/.+', '^@repo/.+'],
+					internalPattern: ['^\\#lib/.+', '^@repo/.+'],
 				},
 			],
 			'perfectionist/sort-object-types': [

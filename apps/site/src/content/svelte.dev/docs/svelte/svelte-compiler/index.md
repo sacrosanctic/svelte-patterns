@@ -6,7 +6,7 @@ Enforce Rune mode
 
 ### Per Component
 
-:::code-group
+:::tabs
 
 ```svelte [Component.svelte]
 <svelte:options runes={true} />
@@ -20,7 +20,7 @@ Enforce Rune mode
 
 ### Per App
 
-:::code-group
+:::tabs
 
 ```js [svelte.config.js]
 const PACKAGE_NAME = ...

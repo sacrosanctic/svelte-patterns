@@ -6,7 +6,7 @@ import { Ok, type Result } from 'wellcrafted/result'
 
 export const categories = ['concept', 'faq', 'meta', 'general', 'resource', 'misc'] as const
 
-export const categoryLabels: Record<Md['fm']['category'], string> = {
+export const categoryLabels: Record<Md['metadata']['category'], string> = {
 	concept: 'Concept',
 	faq: 'FAQ',
 	general: 'General',
@@ -21,14 +21,14 @@ export const FrontmatterSchema = v.object({
 
 export type Md = {
 	component: Component
-	fm: v.InferOutput<typeof FrontmatterSchema>
+	metadata: v.InferOutput<typeof FrontmatterSchema>
 	slug: string
 	sourcePath: string
 }
 
 export type RawMd = {
 	default: Component
-	frontmatter: Record<string, unknown>
+	metadata?: Record<string, unknown>
 }
 
 export const AppError = defineErrors({
@@ -69,7 +69,7 @@ export const buildDocEntries = (
 
 		if (!slug) continue
 
-		const result = v.safeParse(schema, md.frontmatter)
+		const result = v.safeParse(schema, md.metadata)
 
 		if (!result.success) {
 			const issues = result.issues.map((i) => i.message).join(', ')
@@ -78,14 +78,14 @@ export const buildDocEntries = (
 
 		entries.push({
 			component: md.default,
-			fm: result.output,
+			metadata: result.output,
 			slug,
 			sourcePath: globPath,
 		})
 	}
 
 	return entries.sort((a, b) => {
-		const t = a.fm.title.localeCompare(b.fm.title, undefined, { sensitivity: 'base' })
+		const t = a.metadata.title.localeCompare(b.metadata.title, undefined, { sensitivity: 'base' })
 		if (t !== 0) return t
 		return a.slug.localeCompare(b.slug)
 	})

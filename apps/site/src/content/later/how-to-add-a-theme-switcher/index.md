@@ -8,14 +8,14 @@ tags:
 
 ### Standalone Component
 
-:::svelte-repl
-<<< ./three-state.svelte [App.svelte]
+:::tabs(kind=svelte)
+::svelte src=./three-state.svelte [App.svelte]
 :::
 
 ## 2 State Switch
 
-:::svelte-repl
-<<< ./two-state.svelte [App.svelte]
+:::tabs(kind=svelte)
+::svelte src=./two-state.svelte [App.svelte]
 :::
 
 <!-- - https://github.com/sveltejs/svelte.dev/blob/eb1eb2b0fd928887dd2da48df54d633849070583/packages/site-kit/src/lib/state/theme.svelte.ts

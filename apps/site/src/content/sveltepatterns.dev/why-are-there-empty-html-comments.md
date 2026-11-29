@@ -5,7 +5,7 @@ category: faq
 
 ## They are hydration markers
 
-:::info Written for
+:::note
 Svelte `5.17.3`
 :::
 
@@ -25,7 +25,7 @@ Sveltekit currently does not provide a native API to remove them. [src](https://
 
 A possible workaround is to run a postbuild script to remove them.
 
-:::code-group
+:::tabs
 
 ```json [package.json]
 {

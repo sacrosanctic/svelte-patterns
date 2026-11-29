@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { browser, dev } from '$app/environment'
+	import { browser, dev } from '$app/env'
 
 	import { Agentation } from 'sv-agentation'
 </script>

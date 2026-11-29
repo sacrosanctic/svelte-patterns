@@ -1,5 +1,5 @@
 ---
-title: Introduction
+title: Motivation
 category: general
 ---
 
@@ -7,7 +7,7 @@ category: general
 src: https://youtu.be/RwBolXX9Pis?t=455
 src: https://diataxis.fr/
 
-:::info
+:::note
 tutorials - [learn.svelte.dev](https://learn.svelte.dev)
 
 how-tos - [https://sveltepatterns.dev](https://sveltepatterns.dev)

@@ -5,20 +5,20 @@ superceded by: '[Remote Functions](https://svelte.dev/docs/kit/remote-functions)
 ---
 
 The reusable components.
-:::sveltelab-repl
-<<< ./$lib-contact_form-Component.svelte [$lib/contact_form/Component.svelte]
-<<< ./$lib-contact_form-form_action.js [$lib/contact_form/form_action.js]
+:::tabs(kind=sveltelab)
+::svelte src=./$lib-contact_form-Component.svelte [$lib/contact_form/Component.svelte]
+::svelte src=./$lib-contact_form-form_action.js [$lib/contact_form/form_action.js]
 :::
 
 ---
 
 The components being used in different `+page.svelte`
-:::sveltelab-repl
-<<< ./routes-+page.svelte [src/routes/+page.svelte]
-<<< ./routes-+page.s.js [src/routes/+page.server.js]
-<<< ./routes-+layout.svelte [src/routes/+layout.svelte]
-<<< ./routes-contact-+page.svelte [src/routes/contact/+page.svelte]
-<<< ./routes-contact-+page.s.js [src/routes/contact/+page.server.js]
+:::tabs(kind=sveltelab)
+::svelte src=./routes-+page.svelte [src/routes/+page.svelte]
+::svelte src=./routes-+page.s.js [src/routes/+page.server.js]
+::svelte src=./routes-+layout.svelte [src/routes/+layout.svelte]
+::svelte src=./routes-contact-+page.svelte [src/routes/contact/+page.svelte]
+::svelte src=./routes-contact-+page.s.js [src/routes/contact/+page.server.js]
 :::
 
 ## Why repeat the form action on multiple endpoints instead of reusing the endpoint

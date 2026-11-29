@@ -10,17 +10,17 @@ One way to look at these options is to say who owns the data, `Standalone` is th
 
 ## Standalone
 
-:::svelte-repl
+:::tabs(kind=svelte)
 
-<<< ./standalone-app.svelte [App.svelte]
+::svelte src=./standalone-app.svelte [App.svelte]
 
 :::
 
 ## Action
 
-:::svelte-repl
+:::tabs(kind=svelte)
 
-<<< ./action-app.svelte [App.svelte]
+::svelte src=./action-app.svelte [App.svelte]
 
 :::
 
@@ -28,23 +28,23 @@ One way to look at these options is to say who owns the data, `Standalone` is th
 
 ### Props
 
-:::svelte-repl
+:::tabs(kind=svelte)
 
-<<< ./parent-child-app.svelte [App.svelte]
+::svelte src=./parent-child-app.svelte [App.svelte]
 
-<<< ./parent-child-child.svelte [Child.svelte]
+::svelte src=./parent-child-child.svelte [Child.svelte]
 
 :::
 
 ### Prop Drilling
 
-:::svelte-repl
+:::tabs(kind=svelte)
 
-<<< ./parent-grandchild-app.svelte [App.svelte]
+::svelte src=./parent-grandchild-app.svelte [App.svelte]
 
-<<< ./parent-grandchild-child.svelte [Child.svelte]
+::svelte src=./parent-grandchild-child.svelte [Child.svelte]
 
-<<< ./parent-grandchild-grandchild.svelte [Grandchild.svelte]
+::svelte src=./parent-grandchild-grandchild.svelte [Grandchild.svelte]
 
 :::
 
@@ -90,10 +90,10 @@ One way to look at these options is to say who owns the data, `Standalone` is th
 
 ### JS Module
 
-:::svelte-repl
+:::tabs(kind=svelte)
 
-<<< ./jsmodule-app.svelte [App.svelte]
+::svelte src=./jsmodule-app.svelte [App.svelte]
 
-<<< ./jsmodule-external.svelte.js [external.svelte.js]
+::svelte src=./jsmodule-external.svelte.js [external.svelte.js]
 
 :::

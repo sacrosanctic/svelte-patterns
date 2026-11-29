@@ -3,7 +3,7 @@ title: How To Pass Data From Page to Layout
 category: faq
 ---
 
-::: info Written for
+:::note[Written for]
 Svelte `5.17.3`
 
 Sveltekit `2.15.2`
@@ -36,7 +36,7 @@ This is a current limitation of `+layout.svelte` file.
 
 ### Page State
 
-::: code-group
+:::tabs
 
 ```svelte [+layout.svelte]
 <script>

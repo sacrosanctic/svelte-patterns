@@ -15,7 +15,7 @@ https://marketplace.visualstudio.com/items?itemName=svelte.svelte-vscode
 
 Keep your `Explorer View` compact by nesting related files together.
 
-:::code-group
+:::tabs
 
 ```json [settings.json]
 {
@@ -38,7 +38,7 @@ Keep your `Explorer View` compact by nesting related files together.
 
 Since Sveltekit uses a [filesystem-based router](https://svelte.dev/docs/kit/routing), placing files first keeps related items grouped together within their folder.
 
-:::code-group
+:::tabs
 
 ```json [settings.json]
 {
@@ -53,7 +53,7 @@ Since Sveltekit uses a [filesystem-based router](https://svelte.dev/docs/kit/rou
 
 Sveltekit's [filesystem-based router](https://svelte.dev/docs/kit/routing) gives every file the same name. Which can be difficult to distinguish when multiple are open. The [custom label](https://code.visualstudio.com/docs/getstarted/userinterface#_customize-tab-labels) feature can help clear this up. Open `.vscode/settings.json` and add the following.
 
-:::code-group
+:::tabs
 
 ```json [settings.json (compact)]
 {

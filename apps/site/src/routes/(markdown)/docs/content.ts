@@ -1,4 +1,4 @@
-import { AppError, type Md, type RawMd } from '$lib/content'
+import { AppError, type Md, type RawMd } from '#lib/content.ts'
 
 import { Ok, type Result } from 'wellcrafted/result'
 
@@ -23,7 +23,7 @@ const buildDocEntries = (modules: Record<string, RawMd>): Md[] => {
 
 		entries.push({
 			component: md.default,
-			fm: {
+			metadata: {
 				category: 'resource',
 				title: titleFromSlug(slug),
 			},

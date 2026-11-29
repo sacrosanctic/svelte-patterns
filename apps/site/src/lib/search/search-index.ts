@@ -1,28 +1,24 @@
 export type SearchItem = {
 	id: string
 	content: string
+	/** the section's own heading, '' for the text before the first heading */
+	heading: string
 	kind: 'docs' | 'patterns'
+	/** heading anchor within the page, '' when the section has none */
+	sectionId: string
 	slug: string
 	title: string
+	/** the section's h1-h3 ancestor headings, joined with ' › ', '' when it has none */
+	trail: string
 }
 
-type RawMd = {
-	default: unknown
-	frontmatter: Record<string, unknown>
+type DocumentText = {
+	sections: { id?: string | undefined; depth: number; heading: string; text: string }[]
+	text: string
+	title?: string | undefined
 }
 
-const stripMarkdown = (content: string) =>
-	content
-		.replace(/^---[\s\S]*?---\s*/g, '')
-		.replace(/```[\s\S]*?```/g, '')
-		.replace(/`([^`]+)`/g, '$1')
-		.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
-		.replace(/^#+\s+.+$/gm, '')
-		.replace(/[*_~>]/g, '')
-		.replace(/^\s*[-*+]\s+/gm, '')
-		.replace(/^\s*\d+\.\s+/gm, '')
-		.replace(/\n{3,}/g, '\n\n')
-		.trim()
+type Frontmatter = Record<string, unknown> | undefined
 
 const normalizeSlug = (name: string) =>
 	name
@@ -31,14 +27,6 @@ const normalizeSlug = (name: string) =>
 		.replace(/[^a-z0-9-]/g, '')
 		.replace(/-+/g, '-')
 		.replace(/^-|-$/g, '')
-
-const titleFromRawMarkdown = (raw: string, fallback: string) => {
-	const frontmatterTitle = raw.match(/^---[\s\S]*?\ntitle:\s*['"]?(.+?)['"]?\s*\n[\s\S]*?---/)
-	const headingTitle = raw.match(/^#\s+(.+)$/m)
-	const title = frontmatterTitle?.[1] ?? headingTitle?.[1] ?? fallback
-
-	return title.trim()
-}
 
 const getDocsSlug = (globPath: string) =>
 	globPath
@@ -55,59 +43,87 @@ const getPatternSlug = (globPath: string) => {
 }
 
 const buildSearchItems = (
-	rawModules: Record<string, string>,
-	modules: Record<string, RawMd>,
+	textModules: Record<string, DocumentText>,
+	metadataModules: Record<string, Frontmatter>,
 	kind: SearchItem['kind'],
 	getSlug: (path: string) => string,
 ): SearchItem[] => {
 	const items: SearchItem[] = []
 
-	for (const [globPath, raw] of Object.entries(rawModules)) {
+	for (const [globPath, text] of Object.entries(textModules)) {
 		const slug = getSlug(globPath)
 
 		if (!slug) continue
 
-		const md = modules[globPath]
-		const title =
-			typeof md?.frontmatter?.title === 'string'
-				? md.frontmatter.title
-				: titleFromRawMarkdown(raw, slug)
+		const metadata = metadataModules[globPath]
+		const title = typeof metadata?.title === 'string' ? metadata.title : (text.title ?? slug)
 
-		items.push({
-			id: `${kind}:${slug}`,
-			content: stripMarkdown(raw),
-			kind,
-			slug,
-			title,
-		})
+		// ancestor headings for result trails: h1-h3 stack, deeper headings
+		// label their own section but never become part of a trail
+		const trailStack: { depth: number; heading: string }[] = []
+
+		for (const section of text.sections) {
+			let top = trailStack.at(-1)
+			while (top && top.depth >= section.depth) {
+				trailStack.pop()
+				top = trailStack.at(-1)
+			}
+
+			const trail = trailStack.map((entry) => entry.heading).join(' › ')
+
+			if (section.heading && section.depth > 0 && section.depth <= 3) {
+				trailStack.push({ depth: section.depth, heading: section.heading })
+			}
+
+			items.push({
+				id: section.id ? `${kind}:${slug}#${section.id}` : `${kind}:${slug}`,
+				content: [section.heading, section.text].filter(Boolean).join('\n'),
+				heading: section.heading,
+				kind,
+				sectionId: section.id ?? '',
+				slug,
+				title,
+				trail,
+			})
+		}
 	}
 
 	return items
 }
 
-const docsRawModules = import.meta.glob<string>('/src/content/svelte.dev/docs/**/*.md', {
+const docsTextModules = import.meta.glob<DocumentText>('/src/content/svelte.dev/docs/**/*.md', {
 	eager: true,
 	import: 'default',
-	query: '?raw',
+	query: '?text',
 })
 
-const docsModules = import.meta.glob<RawMd>('/src/content/svelte.dev/docs/**/*.md', {
+const docsMetadataModules = import.meta.glob<Frontmatter>('/src/content/svelte.dev/docs/**/*.md', {
 	eager: true,
+	import: 'metadata',
+	query: '?metadata',
 })
 
-const patternRawModules = import.meta.glob<string>('/src/content/sveltepatterns.dev/**/*.md', {
-	eager: true,
-	import: 'default',
-	query: '?raw',
-})
+const patternTextModules = import.meta.glob<DocumentText>(
+	'/src/content/sveltepatterns.dev/**/*.md',
+	{
+		eager: true,
+		import: 'default',
+		query: '?text',
+	},
+)
 
-const patternModules = import.meta.glob<RawMd>('/src/content/sveltepatterns.dev/**/*.md', {
-	eager: true,
-})
+const patternMetadataModules = import.meta.glob<Frontmatter>(
+	'/src/content/sveltepatterns.dev/**/*.md',
+	{
+		eager: true,
+		import: 'metadata',
+		query: '?metadata',
+	},
+)
 
 export const searchIndex = [
-	...buildSearchItems(patternRawModules, patternModules, 'patterns', getPatternSlug),
-	...buildSearchItems(docsRawModules, docsModules, 'docs', getDocsSlug),
+	...buildSearchItems(patternTextModules, patternMetadataModules, 'patterns', getPatternSlug),
+	...buildSearchItems(docsTextModules, docsMetadataModules, 'docs', getDocsSlug),
 ].sort((a, b) => {
 	const title = a.title.localeCompare(b.title, undefined, { sensitivity: 'base' })
 	if (title !== 0) return title

@@ -15,7 +15,7 @@
 	import { resolve } from '$app/paths'
 	import { page } from '$app/state'
 
-	import { categories, type Md } from '$lib/content'
+	import { categories, type Md } from '#lib/content.ts'
 
 	import IconChevronRight from '~icons/mdi/chevron-right'
 
@@ -24,7 +24,7 @@
 	}
 
 	type SidebarGroup = {
-		category: Md['fm']['category']
+		category: Md['metadata']['category']
 		items: Md[]
 		label: string
 	}
@@ -35,9 +35,11 @@
 		Object.fromEntries(categories.map((c) => [c, false])),
 	)
 
-	afterNavigate(() => {
-		if (page.data.md.fm.category) {
-			expanded[page.data.md.fm.category] = true
+	afterNavigate(({ shallow, type }) => {
+		if (shallow && type === 'goto') return
+
+		if (page.data.md.metadata.category) {
+			expanded[page.data.md.metadata.category] = true
 		}
 	})
 
@@ -48,16 +50,16 @@
 
 <div class="flex flex-col gap-1 p-4 md:py-8">
 	<a
-		href={resolve('/(markdown)/introduction')}
+		href={resolve('/(markdown)/[...slug]', { slug: 'motivation' })}
 		class={[
 			'block rounded-md px-3 py-2 text-sm font-medium transition',
-			page.url.pathname === '/introduction'
+			page.url.pathname === '/motivation'
 				? 'bg-primary/10 text-primary'
 				: 'text-foreground hover:bg-muted-foreground/10',
 		]}
-		aria-current={page.url.pathname === '/introduction' ? 'page' : undefined}
+		aria-current={page.url.pathname === '/motivation' ? 'page' : undefined}
 	>
-		Introduction
+		Motivation
 	</a>
 
 	{#each groups as group (group.category)}
@@ -87,7 +89,7 @@
 				style:grid-template-rows={open ? '1fr' : '0fr'}
 			>
 				<ul class="overflow-hidden">
-					{#each group.items as { fm: { title }, slug } (slug)}
+					{#each group.items as { metadata: { title }, slug } (slug)}
 						<li>
 							<a
 								href={resolve('/(markdown)/[...slug]', { slug })}

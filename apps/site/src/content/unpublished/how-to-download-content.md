@@ -8,11 +8,12 @@ tags:
 
 ## Solution
 
-:::code-group
+:::tabs
 
 ```js [routes/download/+server.js]
 import viteAsset from './favicon.png'
-const externalAsset = 'https://cdn.britannica.com/75/123675-004-FA9F881D/Water-tower-Naaldwijk-Neth.jpg?s=1500x700&q=85'
+const externalAsset =
+	'https://cdn.britannica.com/75/123675-004-FA9F881D/Water-tower-Naaldwijk-Neth.jpg?s=1500x700&q=85'
 
 export const POST = async ({ fetch }) => {
 	// https://github.com/vitejs/vite/issues/12366

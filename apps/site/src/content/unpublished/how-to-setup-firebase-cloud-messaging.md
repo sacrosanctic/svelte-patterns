@@ -8,7 +8,8 @@ tags: firebase, fcm, messaging
 
 ## Solution
 
-:::code-group
+:::tabs
+
 ```js [src/service-worker.js]
 
 /// <reference types="@sveltejs/kit" />
@@ -29,7 +30,7 @@ const firebaseApp = initializeApp(firebaseConfig)
 const messaging = getMessaging(firebaseApp)
 
 onBackgroundMessage(messaging, (payload) => {
-	if (!payload.notification || !payload.notification.title) return 
+	if (!payload.notification || !payload.notification.title) return
 
 	sw.registration.showNotification(payload.notification.title, {
 		body: payload.notification.body,

@@ -1,20 +1,17 @@
 {
-	"extends": "./.svelte-kit/tsconfig.json",
+	"extends": "$app/tsconfig",
 	"compilerOptions": {
-		"allowJs": true,
-		"checkJs": true,
-		"esModuleInterop": true,
-		"forceConsistentCasingInFileNames": true,
-		"moduleResolution": "bundler",
-		"resolveJsonModule": true,
-		"rewriteRelativeImportExtensions": true,
-		"skipLibCheck": true,
+		"module": "nodenext",
+		"moduleResolution": "nodenext",
 		"sourceMap": true,
 		"strict": true,
 		"erasableSyntaxOnly": true,
 		"noUncheckedSideEffectImports": true,
 		"exactOptionalPropertyTypes": true,
-		"noUncheckedIndexedAccess": true
+		"noUncheckedIndexedAccess": true,
+		"types": ["$app/types", "node"]
 	},
-	"exclude": ["src/content/**/*"]
+
+	"exclude": ["src/content/**/*"],
+	"include": ["src", "vite.config.ts"]
 }

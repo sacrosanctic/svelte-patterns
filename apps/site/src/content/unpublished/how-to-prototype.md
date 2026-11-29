@@ -6,7 +6,7 @@ tags:
 
 ## Describe the problem
 
-:::code-group
+:::tabs
 
 ```bash [init.sh]
 pnpm dlx sv create . --template minimal --no-add-ons --types ts --no-install

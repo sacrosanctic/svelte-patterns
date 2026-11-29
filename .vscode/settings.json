@@ -1,5 +1,13 @@
 {
 	"files.associations": {
-		"*.css": "tailwindcss"
+		"*.css": "tailwindcss",
+		"*.md": "pfm"
 	},
+	"vsicons.associations.files": [
+		{
+			"icon":"markdown",
+			"extensions": ["md"],
+			"format":"color"
+		}
+	]
 }

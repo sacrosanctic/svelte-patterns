@@ -29,7 +29,7 @@ This is the "raw" data that you introduce into your application. It's the fundam
 
 This is state that is calculated from source state. It's a reaction to changes in your source state.
 
-:::info Note
+:::note
 $derived and $derived.by arent technically, shallow they're a passthrough so they're whatever the source.
 :::
 
@@ -43,7 +43,7 @@ $derived and $derived.by arent technically, shallow they're a passthrough so the
 - **Fine-grain reactive**:
 - **Coarse-grain reactive**:
 
-:::info Note
+:::note
 Essentially, deeply reactive values are wrapped in a proxy
 :::
 

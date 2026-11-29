@@ -12,7 +12,7 @@ Progressive migration is the act of backporting features that involve breaking c
 
 See [Svelte experimental flags](https://svelte.dev/docs/cli/experimental#Options-features) for current feature list:
 
-:::code-group
+:::tabs
 
 ```js [vite.config.ts]
 import { defineConfig } from 'vitest/config'

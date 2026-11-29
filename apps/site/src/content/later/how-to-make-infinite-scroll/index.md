@@ -12,12 +12,12 @@ Infinite scroll is historically really hard to make work. It is recommended to u
 
 ## Via Load Function
 
-:::sveltelab-repl
+:::tabs(kind=sveltelab)
 
-<<< ./+page.svelte
-<<< ./+page.s.js
-<<< ./InfiniteList.svelte
-<<< ./db.js
+::svelte src=./+page.svelte
+::svelte src=./+page.s.js
+::svelte src=./InfiniteList.svelte
+::svelte src=./db.js
 
 :::
 

@@ -14,7 +14,7 @@ pnpm i -D marked katex marked-katex-extension
 
 the jist of it is this, some consideration should be made about whether the html is rendered on the server or the client as both is valid depending on the usecase.
 
-:::code-group
+:::tabs
 
 ```ts
 import { marked } from 'marked'

@@ -1,10 +1,10 @@
-import type { Props as Sidebar } from '$lib/sidebar.svelte'
+import type { Props as Sidebar } from '#lib/sidebar.svelte'
 
-import { categoryLabels, modules } from '$lib/content'
+import { categoryLabels, modules } from '#lib/content.ts'
 
 export const load = () => {
 	// todo:refactor
-	const grouped = Object.groupBy(modules, (m) => m.fm.category)
+	const grouped = Object.groupBy(modules, (m) => m.metadata.category)
 
 	return {
 		sidebar: {

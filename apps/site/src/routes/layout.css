@@ -44,26 +44,14 @@
 
 		--radius: 0.5rem;
 
-		/* Callout tokens */
-		--callout-info-bg: rgba(59, 130, 246, 0.1);
-		--callout-info-border: #3b82f6;
-		--callout-info-title: #2563eb;
+		/* Callout tokens (@mdsvex/plugin-callouts reads --callout-color) */
+		--callout-radius: 0.5rem;
 
-		--callout-tip-bg: rgba(34, 197, 94, 0.1);
-		--callout-tip-border: #22c55e;
-		--callout-tip-title: #16a34a;
-
-		--callout-warning-bg: rgba(234, 179, 8, 0.1);
-		--callout-warning-border: #eab308;
-		--callout-warning-title: #ca8a04;
-
-		--callout-danger-bg: rgba(239, 68, 68, 0.1);
-		--callout-danger-border: #ef4444;
-		--callout-danger-title: #dc2626;
-
-		--callout-details-bg: rgba(107, 114, 128, 0.1);
-		--callout-details-border: #6b7280;
-		--callout-details-title: #4b5563;
+		--callout-note-color: #3b82f6;
+		--callout-tip-color: #22c55e;
+		--callout-important-color: #a855f7;
+		--callout-warning-color: #eab308;
+		--callout-caution-color: #ef4444;
 
 		--image-overlay: none;
 		--image-overlay-svg: none;
@@ -83,25 +71,11 @@
 		--ring: #ef6c43;
 
 		/* Callout tokens – dark */
-		--callout-info-bg: rgba(96, 165, 250, 0.1);
-		--callout-info-border: #60a5fa;
-		--callout-info-title: #93bbfd;
-
-		--callout-tip-bg: rgba(74, 222, 128, 0.1);
-		--callout-tip-border: #4ade80;
-		--callout-tip-title: #86efac;
-
-		--callout-warning-bg: rgba(250, 204, 21, 0.1);
-		--callout-warning-border: #facc15;
-		--callout-warning-title: #fde047;
-
-		--callout-danger-bg: rgba(248, 113, 113, 0.1);
-		--callout-danger-border: #f87171;
-		--callout-danger-title: #fca5a5;
-
-		--callout-details-bg: rgba(156, 163, 175, 0.1);
-		--callout-details-border: #9ca3af;
-		--callout-details-title: #d1d5db;
+		--callout-note-color: #60a5fa;
+		--callout-tip-color: #4ade80;
+		--callout-important-color: #c084fc;
+		--callout-warning-color: #facc15;
+		--callout-caution-color: #f87171;
 
 		--image-overlay: brightness(40%);
 		--image-overlay-svg: invert(50%);
@@ -111,10 +85,6 @@
 @layer base {
 	* {
 		@apply border-border outline-ring/50;
-	}
-
-	html {
-		scrollbar-gutter: stable;
 	}
 
 	body {
@@ -150,29 +120,20 @@
 	}
 }
 
-/* Shiki / code block styles */
+/* Twinkleplop / code block styles */
 
-pre.shiki {
-	margin-top: 0;
+pre.twinkleplop {
+	/* the theme only exposes the background colour as a custom property */
+	background-color: var(--twp-background);
 }
 
-pre.shiki[data-active] {
-	display: block;
-}
-
-code {
-	counter-reset: step;
-	counter-increment: step 0;
-}
-
-code .line::before {
-	content: counter(step);
-	counter-increment: step;
+pre.twinkleplop .ln {
 	width: 1rem;
 	margin-right: 1.5rem;
 	display: inline-block;
 	text-align: right;
 	color: rgba(115, 138, 148, 0.4);
+	user-select: none;
 }
 
 pre code {
@@ -188,75 +149,124 @@ img[src$='.svg'] {
 	filter: var(--image-overlay-svg);
 }
 
-/* Callout / Alert Styles */
+/* the tabs header puts the tablist and the playground link on one row */
+
+.tabs-header {
+	display: flex;
+	align-items: center;
+}
+
+.tabs-aside {
+	margin-left: auto;
+	padding-inline: 0.5rem;
+}
+
+/* the prose pre margin collapses through the copy-button wrapper
+   and opens a gap between the tabs header and the code block */
+
+.tabs-code .tab-panel pre.twinkleplop {
+	margin-block: 0;
+}
+
+/* Callout / Alert Styles
+   the markup and layout come from @mdsvex/plugin-callouts, which styles
+   everything through --callout-color; the site palette overrides it per kind */
 
 .callout {
-	padding: 0.125rem 1rem;
-	margin: 1rem 0;
-	border-radius: 0.5rem;
-	border-left: 4px solid;
+	&[data-kind='note'] {
+		--callout-color: var(--callout-note-color);
+	}
 
-	& p,
-	ul {
-		margin-top: 0.5em;
-		margin-bottom: 0.5em;
+	&[data-kind='tip'] {
+		--callout-color: var(--callout-tip-color);
+	}
+
+	&[data-kind='important'] {
+		--callout-color: var(--callout-important-color);
+	}
+
+	&[data-kind='warning'] {
+		--callout-color: var(--callout-warning-color);
+	}
+
+	&[data-kind='caution'] {
+		--callout-color: var(--callout-caution-color);
 	}
 }
 
 .callout-title {
-	font-weight: 600;
-	margin-bottom: 0.5rem;
+	color: var(--callout-color);
 }
 
-.callout-info {
-	background-color: var(--callout-info-bg);
-	border-left-color: var(--callout-info-border);
+/* An external link in prose shows a small arrow out (mdi arrow-top-right).
+   Internal links are relative, so an absolute href in the article is external;
+   the mask keeps the arrow in the link's own colour, light and dark, and
+   carries no text, so screen readers read only the link itself. */
+
+.prose a[href^='http']:not(:has(img))::after {
+	content: '';
+	display: inline-block;
+	width: 0.65em;
+	height: 0.65em;
+	margin-left: 0.15em;
+	background: currentColor;
+	transform: translateY(0.05em);
+	mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 17.59L15.59 7H9V5h10v10h-2V8.41L6.41 19z'/%3E%3C/svg%3E")
+		center / contain no-repeat;
 }
 
-.callout-info .callout-title {
-	color: var(--callout-info-title);
+/* Heading anchors: @mdsvex/plugin-anchors (position: 'wrap') makes every
+   heading a link to itself; keep it looking like the heading, not like a
+   prose link, and draw a proportional # after the text. The pseudo stays
+   in flow, so it baseline-aligns and reserves its space, letting nothing
+   reflow when it appears. Unlayered, so it wins over the prose-a utilities. */
+
+.prose :where(h1, h2, h3, h4, h5, h6) a.header-anchor {
+	color: inherit;
+	text-decoration: none;
 }
 
-.callout-tip {
-	background-color: var(--callout-tip-bg);
-	border-left-color: var(--callout-tip-border);
+/* anchored headings must land below the sticky header */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+	scroll-margin-top: 5rem;
 }
 
-.callout-tip .callout-title {
-	color: var(--callout-tip-title);
+a.header-anchor::after {
+	content: '#';
+	margin-left: 0.35em;
+	opacity: 0;
+	transition: opacity 0.15s;
 }
 
-.callout-warning {
-	background-color: var(--callout-warning-bg);
-	border-left-color: var(--callout-warning-border);
+h1:hover a.header-anchor::after,
+h2:hover a.header-anchor::after,
+h3:hover a.header-anchor::after,
+h4:hover a.header-anchor::after,
+h5:hover a.header-anchor::after,
+h6:hover a.header-anchor::after {
+	opacity: 0.5;
 }
 
-.callout-warning .callout-title {
-	color: var(--callout-warning-title);
+a.header-anchor:hover::after,
+a.header-anchor:focus-visible::after {
+	opacity: 1;
 }
 
-.callout-danger {
-	background-color: var(--callout-danger-bg);
-	border-left-color: var(--callout-danger-border);
-}
+/* no hover on touch: the whole heading is the tap target, keep the #
+   visible so that's discoverable */
 
-.callout-danger .callout-title {
-	color: var(--callout-danger-title);
-}
+@media (hover: none) {
+	a.header-anchor::after {
+		opacity: 0.35;
+	}
 
-.callout-details {
-	background-color: var(--callout-details-bg);
-	border-left-color: var(--callout-details-border);
-	border-radius: 0.5rem;
-	padding: 1rem;
-	margin: 1rem 0;
-}
-
-.callout-details .callout-title {
-	color: var(--callout-details-title);
-	cursor: pointer;
-}
-
-.callout-details[open] .callout-title {
-	list-style: none;
+	a.header-anchor:active::after {
+		opacity: 1;
+	}
 }

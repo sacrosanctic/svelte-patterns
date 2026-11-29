@@ -11,9 +11,9 @@ tags: reactivity
 
 The following code demonstrates how button never interacts with the `$state` directly.
 
-:::svelte-repl
-<<< ./App.svelte
-<<< ./Button.svelte
+:::tabs(kind=svelte)
+::svelte(src=./App.svelte)
+::svelte(src=./Button.svelte)
 :::
 
 ## Reference

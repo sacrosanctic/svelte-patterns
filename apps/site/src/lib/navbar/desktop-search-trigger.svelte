@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { searchDialog } from '$lib/search/Dialog.svelte'
+	import { searchDialog } from '#lib/search/Dialog.svelte.ts'
 
 	import { formatForDisplay } from '@tanstack/svelte-hotkeys'
 	import IconSearch from '~icons/mdi/magnify'

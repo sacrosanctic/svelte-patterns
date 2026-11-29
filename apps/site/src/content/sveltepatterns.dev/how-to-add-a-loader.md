@@ -5,8 +5,6 @@ category: faq
 
 There are different patterns depending on the situation. This gives the developer fine-tune control over when and where a loader is render while adhering to web standands and best practices.
 
-:::
-
 ## On Client-Side Navigation
 
 This applies when the user is navigating between pages via the [client side router](https://svelte.dev/docs/kit/@sveltejs-kit#Navigation). The `type` property can be used to specify the kind of navigation (i.e. `if navigating.type === "form"`).
@@ -88,7 +86,7 @@ This applies when the user first arrives at your site or when `CSR = false`. We 
 
 This tries to solve most of the errors mentioned in the previous section.
 
-:::code-group
+:::tabs
 
 ```js [+page.server.js]
 export const load = async () => {
@@ -119,6 +117,8 @@ const delay = (ms) => new Promise((res) => setTimeout(res, ms))
 	{result}
 {/await}
 ```
+
+:::
 
 ## References
 

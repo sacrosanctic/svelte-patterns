@@ -163,7 +163,7 @@ Did you know, `+page.svelte` files are just regular Svelte components. You can i
 
 Better yet, we can add a `$routes` alias that points to your routes directory. So your routes and code share the same folder structure
 
-:::code-group
+:::tabs
 
 ```svelte [+page.svelte]
 <script>

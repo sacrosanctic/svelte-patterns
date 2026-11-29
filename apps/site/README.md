@@ -54,3 +54,73 @@ title: Example Title
 ### Community Resources
 
 When making an attribution. It should have a link, author name, and the title. Resources without a publish date cannot be referenced.
+
+---
+
+## Authoring (mdsvex)
+
+Documents are compiled by [mdsvex](https://mdsvex.pngwn.at/) (1.x): markdown with Svelte components and `{expressions}` in it.
+
+### Callouts
+
+```md
+:::note
+Plain note.
+:::
+
+:::tip[Custom title]
+The bracket text is the title.
+:::
+```
+
+Kinds: `note`, `tip`, `important`, `warning`, `caution`.
+
+### Code groups and tabs
+
+````md
+:::tabs
+
+```js [name.js]
+const a = 1
+```
+
+```js [other.js]
+const a = 2
+```
+
+:::
+````
+
+Each fence (or heading) inside `:::tabs` is a tab. Use ` ```lang src=./file.svelte [Name.svelte] ` to show a file that lives beside the document without copying it in.
+
+### REPL blocks (files from disk + playground link)
+
+A tabs block with a `kind` arg shows files that live beside the document and gets a playground link in its header, generated from their code:
+
+```md
+:::tabs(kind=svelte)
+
+::svelte[App.svelte](src=./App.svelte)
+
+::svelte[Button.svelte](src=./Button.svelte)
+
+:::
+```
+
+The label is optional — `::svelte(src=./App.svelte)` uses the file name from `src`. The `::svelte src=./X [Name]` fence form works too (label also optional there). Each leaf becomes a tab showing the highlighted file. `kind=svelte` opens the files on svelte.dev, `kind=sveltelab` builds a full SvelteKit project on sveltelab.dev. Plain `:::tabs` gets no link.
+
+### Live demo
+
+Add `demo=true` to the container and a **Demo** tab comes first, rendering the first file as a live component — its imports resolve, so all the files in the container run together:
+
+```md
+:::tabs(kind=svelte, demo=true)
+
+::svelte[App.svelte](src=./App.svelte)
+
+::svelte[Button.svelte](src=./Button.svelte)
+
+:::
+```
+
+`demo=client` defers the run to a button, for demos that touch browser globals.

@@ -2,24 +2,21 @@
 	import { afterNavigate } from '$app/navigation'
 	import { page } from '$app/state'
 
-	import { GITHUB_DEFAULT_BRANCH, GITHUB_REPO_URL } from '$lib/config/constants'
-	import Sidebar, { sidebar } from '$lib/sidebar.svelte'
-
-	import Anchor from './anchor.svelte'
+	import { GITHUB_DEFAULT_BRANCH, GITHUB_REPO_URL } from '#lib/config/constants.ts'
+	import Sidebar, { sidebar } from '#lib/sidebar.svelte'
 
 	import IconPencil from '~icons/mdi/pencil-outline'
 	import { MediaQuery } from 'svelte/reactivity'
 
 	let { children } = $props()
-
 	let isDesktop = new MediaQuery('min-width: 768px', false)
 
-	afterNavigate(() => {
+	afterNavigate(({ shallow, type }) => {
+		if (shallow && type === 'goto') return
+
 		sidebar.current = false
 	})
 </script>
-
-<Anchor />
 
 <div class="flex h-[calc(100dvh-4rem)] min-h-0 w-full flex-col overflow-hidden md:flex-row">
 	{#if sidebar.current}
@@ -80,3 +77,4 @@
 		{/if}
 	</main>
 </div>
+

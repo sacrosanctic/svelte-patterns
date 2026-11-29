@@ -13,7 +13,7 @@ category: faq
 
 ### Component Styles
 
-:::code-group
+:::tabs
 
 ```svelte [App.svelte]
 <script>
@@ -90,7 +90,7 @@ https://svelte.dev/docs/svelte/global-styles#:global()
 
 ### Whole Stylesheet (external)
 
-:::code-group
+:::tabs
 
 ```css [src/app.css]
 div {

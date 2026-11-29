@@ -1,10 +1,9 @@
 <script lang="ts">
-	import { SITE_NAME } from '$lib/config/constants'
 	let { data } = $props()
 </script>
 
-<svelte:head>
-	<title>{data.md.fm.title} | {SITE_NAME}</title>
-</svelte:head>
+<h1 id={data.md.slug}>
+	<a class="header-anchor" href="#{data.md.slug}">{data.md.metadata.title}</a>
+</h1>
 
 <data.md.component />

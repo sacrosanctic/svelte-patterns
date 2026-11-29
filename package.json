@@ -2,6 +2,7 @@
 	"name": "svelte-patterns",
 	"type": "module",
 	"scripts": {
+		"dev": "pn -F site dev",
 		"new": "pnpm dlx jiti ./scripts/new-markdown.ts",
 		"lint": "prettier --check . && eslint .",
 		"format": "prettier --write . && eslint . --fix",
@@ -18,7 +19,20 @@
 		"globals": "catalog:types",
 		"knip": "catalog:lint",
 		"prettier": "catalog:lint",
+		"prettier-plugin-svelte": "catalog:lint",
+		"prettier-plugin-tailwindcss": "catalog:lint",
 		"typescript": "catalog:types"
 	},
-	"packageManager": "pnpm@11.5.2"
+	"devEngines": {
+		"packageManager": {
+			"name": "pnpm",
+			"version": "^11.0.0",
+			"onFail": "download"
+		},
+		"runtime": {
+			"name": "node",
+			"version": "^22.23.5",
+			"onFail": "download"
+		}
+	}
 }

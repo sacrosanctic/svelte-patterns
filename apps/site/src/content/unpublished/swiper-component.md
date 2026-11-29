@@ -6,7 +6,7 @@ tags:
 
 ## Describe the problem
 
-:::code-group
+:::tabs
 
 ```svelte [App.svelte]
 <script>
@@ -43,7 +43,7 @@ tags:
 	const threshold = 5
 
 	const swiper: Attachment<HTMLElement> = (node) => {
-		const onScroll = (e:Event) => {
+		const onScroll = (e: Event) => {
 			const scrollableWidth = node.scrollWidth - node.clientWidth
 			const percentage = scrollableWidth > 0 ? node.scrollLeft / scrollableWidth : 0
 			const mappedValue = percentage * 2 - 1 // Map 0..1 to -1..1
@@ -97,7 +97,6 @@ tags:
 		}
 	}
 </style>
-
 ```
 
 :::

@@ -2,7 +2,7 @@
 
 ## Typed enhance function
 
-:::code-group
+:::tabs
 
 ```svelte [routes/+page.svelte]
 <script lang="ts">

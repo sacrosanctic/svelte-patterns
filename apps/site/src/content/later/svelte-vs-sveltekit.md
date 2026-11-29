@@ -32,11 +32,11 @@ While SvelteKit is the default choice, the best tool can vary depending on your 
 | Desktop App               | Svelte + Kit          | [Electron adapter](https://github.com/LukeHagar/sveltekit-adapters?tab=readme-ov-file#electron-adapter)             |
 | Browser Extension         | Svelte + WXT          |                                                                                                                     |
 
-:::info Note
+:::note
 SvelteKit and WXT are vite plugins.
 :::
 
-:::info Future of SvelteKit
+:::note
 As SvelteKit's adapter system expands and its core becomes more modular over time, it's expected to cover even more use cases. Consequently, there will be even less reason to use Svelte in a non-SvelteKit context.
 :::
 

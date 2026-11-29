@@ -41,7 +41,7 @@ This uses sveltekit's routing so you're able to limit access to the state to onl
 
 ## Setup
 
-::: code-group
+:::tabs
 
 ```ts [src/lib/counter.svelte.js]
 export class ReactiveState {
@@ -89,6 +89,8 @@ export const load = () => {
 	}}>add one</button
 >
 ```
+
+:::
 
 REPL: https://www.sveltelab.dev/90t6s7u8l5svxn0
 

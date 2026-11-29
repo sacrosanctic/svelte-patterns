@@ -4,13 +4,13 @@ category: concept
 tags: anatomy of
 ---
 
-::: info TL;DR
+:::note[TL;DR]
 UI libraries range from plug-and-play components to low-level building blocks. Choose based on:
 
 - 🔧 Control (how much design control you want)
 - 🚀 Speed (how fast you need to ship)
 - 🧠 Skill level (your comfort with CSS and design)
-- 🧩 Scope (focused on 1 advanced component vs. a collection of simple comopnents)
+- 🧩 Scope (focused on 1 advanced component vs. a collection of simple components)
 
 :::
 
@@ -97,7 +97,7 @@ function Example() {
 #### Cons
 
 - Smaller component selection
-- Components are often split across multiple npm packages, as indivdual maintainers choose focus and specialize on more advanced use cases
+- Components are often split across multiple npm packages, as individual maintainers choose focus and specialize on more advanced use cases
 - May require design experience
 
 ### Recipe-Based (Copy-Paste)
@@ -144,7 +144,7 @@ Shadcn pioneered this approach. Instead of shipping a component library via npm,
 
 A design system ensures consistency across your UI by providing shared guidelines, tokens, and components. It’s especially important when combining components from different packages—they should all follow the same visual language to maintain a cohesive look and feel.
 
-:::info Note
+:::note
 A quick way to spot a design system: does it include a color palette? If so, it's likely a complete design system.
 :::
 
