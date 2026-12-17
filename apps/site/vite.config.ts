@@ -28,7 +28,7 @@ export default defineConfig({
 		svelteLeafPlugin(),
 		mdsvex({
 			components: '#lib/markdown/components.ts',
-			extensions: ['.svx', '.md'],
+			extensions: ['.md'],
 			heading_ids: true,
 			highlight: {
 				// every fence shows line numbers, matching the old shiki css counters
