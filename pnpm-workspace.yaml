@@ -45,6 +45,7 @@ catalogs:
   md:
     '@mdsvex/plugin-anchors': ^0.1.1
     '@mdsvex/plugin-callouts': ^0.1.1
+    '@mdsvex/plugin-references': ^0.1.1
     '@mdsvex/plugin-tabs': ^0.1.1
     '@twinkleplop/theme-github': ^0.2.0
     mdsvex: ^1.1.0

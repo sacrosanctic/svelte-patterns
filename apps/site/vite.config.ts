@@ -1,8 +1,9 @@
-import { autolinks } from './plugins/mdsvex/autolinks.ts'
 import { svelteLeafPlugin } from './plugins/vite/svelte-leaf.ts'
+import { GITHUB_REPO_URL } from './src/lib/config/constants.ts'
 
 import { anchors } from '@mdsvex/plugin-anchors'
 import { callouts } from '@mdsvex/plugin-callouts'
+import { references } from '@mdsvex/plugin-references'
 import { tabs } from '@mdsvex/plugin-tabs'
 import adapterNode from '@sveltejs/adapter-node'
 import adapterVercel from '@sveltejs/adapter-vercel'
@@ -39,7 +40,11 @@ export default defineConfig({
 				tabs(),
 				callouts(),
 				anchors({ attrs: { class: 'header-anchor' }, position: 'wrap' }),
-				autolinks(),
+				// bare urls become links, and @user, #123, owner/repo#123 and commit hashes link to the repo
+				references({
+					repo: new URL(GITHUB_REPO_URL).pathname.slice(1),
+					linkify: true,
+				}),
 			],
 			// search index holds prose only, like the old ?raw + stripMarkdown
 			text: { code_blocks: false },

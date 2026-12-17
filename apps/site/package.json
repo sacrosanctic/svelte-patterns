@@ -23,6 +23,7 @@
 		"@iconify-json/mdi": "catalog:icons",
 		"@mdsvex/plugin-anchors": "catalog:md",
 		"@mdsvex/plugin-callouts": "catalog:md",
+		"@mdsvex/plugin-references": "catalog:md",
 		"@mdsvex/plugin-tabs": "catalog:md",
 		"@sveltejs/adapter-node": "catalog:svelte",
 		"@sveltejs/adapter-vercel": "catalog:svelte",

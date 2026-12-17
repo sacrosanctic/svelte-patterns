@@ -264,6 +264,9 @@ catalogs:
     '@mdsvex/plugin-callouts':
       specifier: ^0.1.1
       version: 0.1.1
+    '@mdsvex/plugin-references':
+      specifier: ^0.1.1
+      version: 0.1.1
     '@mdsvex/plugin-tabs':
       specifier: ^0.1.1
       version: 0.1.1
@@ -403,6 +406,9 @@ importers:
       '@mdsvex/plugin-callouts':
         specifier: catalog:md
         version: 0.1.1(mdsvex@1.1.0)(svelte@5.56.2)
+      '@mdsvex/plugin-references':
+        specifier: catalog:md
+        version: 0.1.1(mdsvex@1.1.0)
       '@mdsvex/plugin-tabs':
         specifier: catalog:md
         version: 0.1.1(mdsvex@1.1.0)(svelte@5.56.2)
@@ -840,6 +846,11 @@ packages:
     peerDependencies:
       mdsvex: ^1.0.0-next.2
       svelte: ^5.0.0
+
+  '@mdsvex/plugin-references@0.1.1':
+    resolution: {integrity: sha512-ON5NDU2QoBSKtAkDMNKhhPjt8u4cW2BnhsREAwK46oDWotkwpeVXI4Vb2ybk/+13ZYhyiiNC929Y6gSUKQYJtQ==}
+    peerDependencies:
+      mdsvex: ^1.0.0-next.2
 
   '@mdsvex/plugin-tabs@0.1.1':
     resolution: {integrity: sha512-7jIAKwroNgcOzu8l6frGcE5SsJvmAqnE73HT5WssfJ2IPxGIrWGGY2+AeH8Yk4ZYyvH4mJ1pbu/Xd1MgyLWc4A==}
@@ -3332,6 +3343,10 @@ snapshots:
     dependencies:
       mdsvex: 1.1.0(svelte@5.56.2)(vite@8.0.16)
       svelte: 5.56.2(@typescript-eslint/types@8.60.1)
+
+  '@mdsvex/plugin-references@0.1.1(mdsvex@1.1.0)':
+    dependencies:
+      mdsvex: 1.1.0(svelte@5.56.2)(vite@8.0.16)
 
   '@mdsvex/plugin-tabs@0.1.1(mdsvex@1.1.0)(svelte@5.56.2)':
     dependencies:
