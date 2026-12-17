@@ -12,6 +12,16 @@ const titleFromSlug = (slug: string) => {
 		.join(' ')
 }
 
+type Frontmatter = Record<string, unknown> | undefined
+
+// the frontmatter alone, through the ?metadata import: the title comes from
+// the document without importing any component
+const metadataModules = import.meta.glob<Frontmatter>(`/src/content/svelte.dev/**/*.md`, {
+	eager: true,
+	import: 'metadata',
+	query: '?metadata',
+})
+
 const buildDocEntries = (modules: Record<string, RawMd>): Md[] => {
 	const entries: Md[] = []
 
@@ -21,11 +31,15 @@ const buildDocEntries = (modules: Record<string, RawMd>): Md[] => {
 			.replace(/(\/index)?\.md$/, '')
 			.replace(/^index$/, '')
 
+		// the frontmatter title, as the README requires; the slug is the fallback
+		const metadata = metadataModules[globPath]
+		const title = typeof metadata?.title === 'string' ? metadata.title : titleFromSlug(slug)
+
 		entries.push({
 			component: md.default,
 			metadata: {
 				category: 'resource',
-				title: titleFromSlug(slug),
+				title,
 			},
 			slug,
 			sourcePath: globPath,

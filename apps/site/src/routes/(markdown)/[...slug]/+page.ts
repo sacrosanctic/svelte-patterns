@@ -7,7 +7,7 @@ import { OG_META, ogImageUrl } from '#route/og.png/util.ts'
 import { definePageMetaTags } from 'svelte-meta-tags'
 
 export const load = async ({ params, url }) => {
-	const result = getDoc(params.slug)
+	const result = await getDoc(params.slug)
 
 	if (result.error) {
 		const { name } = result.error

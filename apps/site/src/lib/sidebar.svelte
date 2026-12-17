@@ -15,7 +15,7 @@
 	import { resolve } from '$app/paths'
 	import { page } from '$app/state'
 
-	import { categories, type Md } from '#lib/content.ts'
+	import { categories, type MdEntry } from '#lib/content.ts'
 
 	import IconChevronRight from '~icons/mdi/chevron-right'
 
@@ -24,8 +24,8 @@
 	}
 
 	type SidebarGroup = {
-		category: Md['metadata']['category']
-		items: Md[]
+		category: MdEntry['metadata']['category']
+		items: MdEntry[]
 		label: string
 	}
 
